@@ -1,0 +1,24 @@
+<?php
+
+use App\Http\Controllers\infoController;
+use App\Http\Controllers\PostController;
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider and all of them will
+| be assigned to the "web" middleware group. Make something great!
+|
+*/
+
+Route::get('/', [PostController::class,'index'])->name('home');
+Route::get('/about', [PostController::class,'about'])->name('about');
+Route::get('/finance', [PostController::class,'finance'])->name('finance');
+Route::get('/category/{category:slug}', [PostController::class,'byCategory'])->name('by-category');
+Route::get('/{post:slug}', [PostController::class,'show'])->name('view');
+
+Route::post('/submitInfo',[infoController::class,'info'])->name('submitInfo');
